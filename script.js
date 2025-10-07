@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const COLS = 10;
     const ROWS = 20;
-    const GRAVITY_MS = 800;
+    const GRAVITY_MS = 500;
     const LOCK_DELAY_MS = 500;
 
     // DOM elements
@@ -595,21 +595,22 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleKeyDown(e) {
         if (!gameRunning || isPaused) return;
         const key = e.key;
+        
         // Player 1
         if (key === 'a') move(player1, 'left');
         else if (key === 'd') move(player1, 'right');
         else if (key === 'w') { if (!softDrop(player1)) startLock(player1); }
         else if (key === 's') rotate(player1, +1);
-        else if (key === ' ') { hardDrop(player1); e.preventDefault(); }
+        else if (key === 'Control') { hardDrop(player1); e.preventDefault(); }
         else if (key === 'Shift') holdPiece(player1);
         // Player 2
         if (mode === 'pvp') {
-            if (key === 'ArrowLeft') move(player2, 'left');
-            else if (key === 'ArrowRight') move(player2, 'right');
-            else if (key === 'ArrowUp') { if (!softDrop(player2)) startLock(player2); }
-            else if (key === 'ArrowDown') rotate(player2, +1);
+            if (key === '4') move(player2, 'left');
+            else if (key === '6') move(player2, 'right');
+            else if (key === '8') { if (!softDrop(player2)) startLock(player2); }
+            else if (key === '5') rotate(player2, +1);
             else if (key === 'Enter') hardDrop(player2);
-            else if (key === 'Control') holdPiece(player2);
+            else if (key === 'Alt') holdPiece(player2);
         }
     }
 

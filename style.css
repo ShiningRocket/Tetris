@@ -108,7 +108,7 @@ label, .panel-title, .kbd-title {
 .board-wrap {
 	position: relative;
 	width: 300px;
-	height: 600px;
+	height: 620px;
 	border-radius: 14px;
 	padding: 8px;
 	background: radial-gradient(200px 600px at 50% 0%, rgba(122,252,255,0.15), rgba(254,143,255,0.06) 40%, rgba(0,0,0,0.2) 80%);
@@ -139,7 +139,7 @@ label, .panel-title, .kbd-title {
 	position: relative;
 	z-index: 1;
 	width: 300px;
-	height: 600px;
+	height: 620px;
 	display: grid;
 	grid-template-rows: repeat(20, 30px);
 	grid-template-columns: repeat(10, 30px);
